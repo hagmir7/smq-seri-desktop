@@ -19,6 +19,7 @@ import RightClickMenu from './ui/RightClickMenu';
 import dayjs from 'dayjs';
 import { useAuth } from '../contexts/AuthContext';
 import { correctiveActionsApi } from '../utils/correctiveActionsApi';
+import CorrectiveActionAttachments from './CorrectiveActionAttachments';
 import PersonForm from './PersonForm';
 
 
@@ -621,11 +622,14 @@ export default function ReclamationCorrectiveActions({ reclamationId }) {
       title: 'Réalisation',
       dataIndex: 'completion_date',
       key: 'completion_date',
-      width: 110,
-      render: (date) =>
-        date
-          ? dayjs(date).format('DD/MM/YYYY')
-          : '-',
+      width: 150,
+      render: (date, record) =>
+        date ? (
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            {dayjs(date).format('DD/MM/YYYY')}
+            <CorrectiveActionAttachments record={record} />
+          </span>
+        ) : '-',
     },
 
     {

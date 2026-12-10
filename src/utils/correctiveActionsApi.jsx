@@ -18,6 +18,18 @@ export const correctiveActionsApi = {
     get: (id) =>
         api.get(`corrective-actions/${id}`).then(r => r.data),
 
+    listAttachments: (id) =>
+        api.get(`corrective-actions/${id}/attachments`).then(r => r.data),
+
+    addAttachments: (id, files) => {
+        const form = new FormData();
+        files.forEach(file => form.append("attachments[]", file));
+        // Clear the JSON default so the browser supplies the multipart boundary.
+        return api.post(`corrective-actions/${id}/attachments`, form, {
+            headers: { 'Content-Type': undefined },
+        }).then(r => r.data);
+    },
+
     // NOT in the documented spec — assumed endpoint for plain creation.
     // Confirm the real path/verb once known.
     create: (payload) =>

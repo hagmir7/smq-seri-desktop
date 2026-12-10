@@ -18,6 +18,7 @@ import {
 import { Search, Loader2, RefreshCw, SquareMenu, FileSpreadsheet, X } from "lucide-react";
 import dayjs from "dayjs";
 
+import CorrectiveActionAttachments from "../components/CorrectiveActionAttachments";
 import { correctiveActionsApi } from "../utils/correctiveActionsApi";
 import { dateFormat, isOverdue } from "../utils/config";
 import { api } from "../utils/api";
@@ -236,7 +237,12 @@ export default function CorrectiveActionsRegister() {
       title: <span className="whitespace-nowrap">Date de réalisation</span>,
       dataIndex: "completion_date",
       width: 90,
-      render: (completion_date) => (completion_date ? dateFormat(completion_date) : "—"),
+      render: (completion_date, record) => completion_date ? (
+        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+          {dateFormat(completion_date)}
+          <CorrectiveActionAttachments record={record} />
+        </span>
+      ) : "—",
     },
     {
       title: "Efficacité",

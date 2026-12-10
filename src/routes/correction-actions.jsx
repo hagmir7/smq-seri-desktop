@@ -18,6 +18,7 @@ import { correctiveActionsApi, extractErrorMessage } from "../utils/correctiveAc
 import { dateFormat, isOverdue, STATUS_AC } from "../utils/config";
 import { api } from "../utils/api";
 import DrawerBody from "../components/DrawerBody";
+import CorrectiveActionAttachments from "../components/CorrectiveActionAttachments";
 import CreateForm from "../components/CorrectionActionCreateForm";
 import RightClickMenu from "../components/ui/RightClickMenu";
 import ImprovementSheetModal from "../components/ImprovementSheetModal";
@@ -56,7 +57,12 @@ function RealisationCell({ record, onSave, saving }) {
     const [editing, setEditing] = useState(false);
 
     if (record.completion_date) {
-        return <span>{dateFormat(record.completion_date)}</span>;
+        return (
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                {dateFormat(record.completion_date)}
+                <CorrectiveActionAttachments record={record} />
+            </span>
+        );
     }
 
     if (editing) {
@@ -471,7 +477,7 @@ export default function CorrectiveActions() {
         },
 
         {
-            title: "Réalisation", dataIndex: "completion_date", width: 130,
+            title: "Réalisation", dataIndex: "completion_date", width: 160,
             render: (completion_date, record) => (
                 <RealisationCell
                     record={record}
